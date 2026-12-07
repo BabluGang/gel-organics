@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEL Organics — Green Eternal Life | Natural Herbal Supplements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --bg-soft: #f2f9f3;
+      --sage-light: #e3f3e6;
+      --sage-mid: #cbe7d0;
+      --green-bright: #5ea832;
+      --green-mid: #237a37;
+      --green-deep: #145323;
+      --green-darkest: #0c3816;
+      --gold-accent: #d9a420;
+      --text-dark: #102a16;
+      --text-muted: #3e5c45;
+      --border-green: rgba(20, 83, 35, 0.16);
+      --shadow-card: 0 22px 50px rgba(12, 56, 22, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-soft);
+    }
+
+    body {
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #eef8f0 0%, #ffffff 45%, #eaf6ec 100%);
+    }
+
+    /* Full-screen clean bottle stage with NO white fog or barrier overlay */
+    #bottle-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: auto;
+      cursor: grab;
+    }
+
+    #bottle-stage:active {
+      cursor: grabbing;
+    }
+
+    /* Top Navigation & 3-Product Selector */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(20, 83, 35, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 28px rgba(12, 56, 22, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #a7f3b8;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Top Product Switcher Pills */
+    .product-switcher {
+      display: flex;
+      align-items: center;
+      background: rgba(12, 56, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 5px;
+      gap: 6px;
+    }
+
+    .switch-btn {
+      border: none;
+      background: transparent;
+      color: #d8f5de;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .switch-btn:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .switch-btn.active {
+      background: var(--white);
+      color: var(--green-deep);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .bag-btn {
+      background: var(--green-bright);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .bag-btn:hover {
+      background: #6bbd3b;
+      transform: translateY(-1px);
+    }
+
+    .bag-count {
+      background: var(--white);
+      color: var(--green-deep);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Content Layer over the unobstructed right-side bottle */
+    main {
+      position: relative;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 112px 5% 72px;
+      display: flex;
+      align-items: center;
+    }
+
+    .content-column {
+      width: 100%;
+      max-width: 520px;
+      pointer-events: auto;
+    }
+
+    /* Rich Green & White Cards */
+    .card-green {
+      background: linear-gradient(155deg, var(--green-deep) 0%, var(--green-darkest) 100%);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .card-sage {
+      background: rgba(232, 246, 235, 0.96);
+      backdrop-filter: blur(12px);
+      color: var(--text-dark);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 18px 42px rgba(20, 83, 35, 0.1);
+      border: 1px solid rgba(20, 83, 35, 0.18);
+    }
+
+    .card-white {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--text-dark);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 18px 42px rgba(20, 83, 35, 0.1);
+      border: 1px solid rgba(20, 83, 35, 0.14);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .card-green .pill-badge {
+      background: rgba(94, 168, 50, 0.28);
+      color: #bbf7d0;
+      border: 1px solid rgba(187, 247, 208, 0.3);
+    }
+
+    .card-sage .pill-badge,
+    .card-white .pill-badge {
+      background: var(--green-deep);
+      color: var(--white);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.5rem, 4.2vw, 3.6rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .tagline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--green-bright);
+      border-radius: 10px;
+    }
+
+    .tagline-roman {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #bef264;
+    }
+
+    .tagline-urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      direction: rtl;
+    }
+
+    .hero-desc {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #e2f5e6;
+      margin-bottom: 24px;
+    }
+
+    /* Mini Formula Selector inside Hero */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--white);
+      transition: all 0.22s ease;
+    }
+
+    .mini-card:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .mini-card.active {
+      background: var(--white);
+      color: var(--green-deep);
+      border-color: var(--white);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .mini-card span {
+      display: block;
+      font-size: 0.7rem;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+
+    /* Price & CTA Row */
+    .price-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .price-box .sale-tag {
+      display: inline-block;
+      background: #ef4444;
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .price-box .price-main {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .price-box .price-old {
+      font-size: 0.9rem;
+      color: #a7f3b8;
+      text-decoration: line-through;
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .cta-primary {
+      background: var(--green-bright);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .cta-primary:hover {
+      background: #6ec23c;
+      transform: translateY(-2px);
+    }
+
+    /* Section 2: Capsule Release & Key Benefits */
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 12px;
+      color: var(--green-deep);
+    }
+
+    .card-green .section-heading {
+      color: var(--white);
+    }
+
+    .benefit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .benefit-item {
+      background: var(--white);
+      border-left: 5px solid var(--green-bright);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(20, 83, 35, 0.06);
+    }
+
+    .benefit-item h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--green-deep);
+      margin-bottom: 4px;
+    }
+
+    .benefit-item p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Section 3: Supplement Facts & Dosage */
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 22px;
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .facts-table th,
+    .facts-table td {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.86rem;
+      border-bottom: 1px solid var(--sage-light);
+    }
+
+    .facts-table th {
+      background: var(--green-deep);
+      color: var(--white);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+    }
+
+    .facts-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .trust-pill {
+      background: var(--green-deep);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .trust-pill span {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+      color: #a3e635;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 20;
+      background: var(--green-darkest);
+      color: #d8f5de;
+      padding: 48px 5% 36px;
+      border-top: 4px solid var(--green-bright);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-inner h3 {
+      color: var(--white);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-inner p {
+      font-size: 0.86rem;
+      opacity: 0.88;
+      max-width: 520px;
+      line-height: 1.55;
+    }
+
+    .footer-contact {
+      text-align: right;
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    .footer-contact strong {
+      color: #a3e635;
+    }
+
+    /* Slide-over Shopping Bag Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 56, 22, 0.48);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 92vw);
+      background: var(--white);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -16px 0 44px rgba(12, 56, 22, 0.22);
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: var(--green-deep);
+      color: var(--white);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .close-drawer {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: var(--white);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bag-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--sage-mid);
+      border-radius: 14px;
+    }
+
+    .bag-item-info h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--green-deep);
+    }
+
+    .bag-item-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--green-deep);
+      background: var(--white);
+      color: var(--green-deep);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-footer {
+      padding: 20px 24px;
+      background: var(--sage-light);
+      border-top: 1px solid var(--sage-mid);
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--green-deep);
+      margin-bottom: 14px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--green-deep);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover {
+      background: var(--green-mid);
+    }
+
+    @media (max-width: 960px) {
+      header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 3%;
+      }
+      .product-switcher {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        overflow-x: auto;
+      }
+      section {
+        padding-top: 165px;
+        align-items: flex-end;
+      }
+      .content-column {
+        max-width: 100%;
+      }
+      .footer-contact {
+        text-align: left;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Unobstructed Bottle Canvas -->
+  <div id="bottle-stage"></div>
+
+  <!-- Top Header with Direct 3-Product Selector -->
+  <header>
+    <a href="#top" class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="38" height="38">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#5ea832" stroke-width="14" stroke-dasharray="12 12" />
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#145323" stroke-width="14" stroke-dasharray="12 12" stroke-dashoffset="12" />
+          <circle cx="50" cy="50" r="32" fill="#ffffff" />
+          <text x="50" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#237a37" font-family="sans-serif">green</text>
+          <text x="50" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#5ea832" font-family="sans-serif">eternal</text>
+          <text x="50" y="67" text-anchor="middle" font-size="15" font-weight="800" font-style="italic" fill="#145323" font-family="Georgia, serif">life</text>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>GEL Organics</h1>
+        <span>Green Eternal Life • Integrative Medicine</span>
+      </div>
+    </a>
+
+    <nav class="product-switcher" aria-label="Choose Herbal Supplement">
+      <button class="switch-btn active" data-product="neem">
+        <span class="dot" style="background:#5ea832;"></span> Neem Capsules
+      </button>
+      <button class="switch-btn" data-product="ginger">
+        <span class="dot" style="background:#b59e24;"></span> Ginger Capsules
+      </button>
+      <button class="switch-btn" data-product="saw">
+        <span class="dot" style="background:#145323;"></span> Saw Palmetto
+      </button>
+    </nav>
+
+    <button class="bag-btn" id="open-bag-btn">
+      <span>Your Bag</span>
+      <span class="bag-count" id="bag-count">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- Section 1: Hero Product Showcase (Deep Botanical Green Card) -->
+    <section id="sec-hero">
+      <div class="content-column">
+        <div class="card-green">
+          <div class="pill-badge" id="hero-badge">BLOOD PURIFIER & SKIN • 60 CAPSULES</div>
+          <h2 class="hero-title" id="hero-title">NEEM CAPSULES</h2>
+
+          <div class="tagline-row">
+            <span class="tagline-roman" id="hero-tagline">"Saaf Khoon, Shadab Chehra"</span>
+            <span class="tagline-urdu" id="hero-urdu">صاف خون، شاداب چہرہ</span>
+          </div>
+
+          <p class="hero-desc" id="hero-desc">
+            Pure organic Neem Leaf Powder (500 mg per capsule) formulated to naturally purify the bloodstream, support healthy liver detoxification, and promote clear, radiant skin.
+          </p>
+
+          <div class="mini-grid">
+            <button class="mini-card active" data-product="neem">
+              <span class="dot" style="background:#7cc242;"></span>
+              <strong>Neem Capsules</strong>
+              <span>500 mg • 60 Caps</span>
+            </button>
+            <button class="mini-card" data-product="ginger">
+              <span class="dot" style="background:#d4bc35;"></span>
+              <strong>Ginger Capsules</strong>
+              <span>350 mg • 60 Caps</span>
+            </button>
+            <button class="mini-card" data-product="saw">
+              <span class="dot" style="background:#2e8b47;"></span>
+              <strong>Saw Palmetto</strong>
+              <span>500 mg • 60 Caps</span>
+            </button>
+          </div>
+
+          <div class="price-cta">
+            <div class="price-box">
+              <span class="sale-tag">SUMMER WELLNESS 20% OFF</span>
+              <div>
+                <span class="price-main" id="hero-price">PKR 1,080</span>
+                <span class="price-old">PKR 1,350</span>
+              </div>
+            </div>
+            <button class="cta-primary" id="add-current-btn">+ Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Scroll Open Reveal & Clinical Benefits (Fresh Sage Green Card) -->
+    <section id="sec-benefits">
+      <div class="content-column">
+        <div class="card-sage">
+          <div class="pill-badge">PURE BOTANICAL POTENCY</div>
+          <h3 class="section-heading" id="benefit-heading">Why Choose GEL Neem Capsules?</h3>
+          <p style="font-size:0.93rem; color:var(--text-muted); line-height:1.6;" id="benefit-intro">
+            Each vegetarian capsule delivers concentrated, additive-free herbal extract crafted under evidence-based integrative medicine standards.
+          </p>
+
+          <div class="benefit-list" id="benefit-list">
+            <!-- Populated dynamically per selected product -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Supplement Facts & Order Box (White & Forest Green Card) -->
+    <section id="sec-facts">
+      <div class="content-column">
+        <div class="card-white">
+          <div class="pill-badge">SUPPLEMENT FACTS & DOSAGE</div>
+          <h3 class="section-heading" id="facts-heading">Clean Label Transparency</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.55;">
+            100% pure herbal powder encapsulated without artificial fillers, preservatives, or synthetic binders.
+          </p>
+
+          <table class="facts-table">
+            <thead>
+              <tr>
+                <th>Active Herbal Ingredient</th>
+                <th>Per Capsule</th>
+                <th>Supply</th>
+              </tr>
+            </thead>
+            <tbody id="facts-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+
+          <div class="trust-strip">
+            <div class="trust-pill"><span>100%</span>Herbal Extract</div>
+            <div class="trust-pill"><span>60</span>Capsules / Bottle</div>
+            <div class="trust-pill"><span>PKR</span>Nationwide COD</div>
+          </div>
+
+          <div style="margin-top:22px; display:flex; gap:12px;">
+            <button class="cta-primary" style="flex:1;" id="add-bottom-btn">Order Selected Bottle — PKR 1,080</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3>GEL Organics — Green Eternal Life</h3>
+        <p>Providing people the best of Integrative Medicine through research and evidence-based medical science. Pure herbal capsules delivered across Pakistan.</p>
+      </div>
+      <div class="footer-contact">
+        <div><strong>Islamabad, Pakistan</strong></div>
+        <div>Phone / WhatsApp: <strong>0333 1332278</strong></div>
+        <div>Email: <strong>greeneternallife1@gmail.com</strong></div>
+        <div>Web: <strong>www.gelorganics.com</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h3>Your Wellness Bag</h3>
+      <button class="close-drawer" id="close-bag-btn" aria-label="Close Bag">✕</button>
+    </div>
+    <div class="drawer-body" id="bag-items"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Total (Cash on Delivery)</span>
+        <span id="bag-total">PKR 0</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">Confirm Order via WhatsApp / COD</button>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // ---------------------------------------------------------
+    // 1. PRODUCT CATALOG (Exact GEL Organics Formulas)
+    // ---------------------------------------------------------
+    const PRODUCTS = {
+      neem: {
+        id: 'neem',
+        name: 'NEEM CAPSULES',
+        shortName: 'Neem Capsules',
+        badge: 'BLOOD PURIFIER & SKIN • 60 CAPSULES',
+        tagline: '"Saaf Khoon, Shadab Chehra"',
+        urdu: 'صاف خون، شاداب چہرہ',
+        desc: 'Pure organic Neem Leaf Powder (500 mg per capsule) formulated to naturally purify the bloodstream, support healthy liver detoxification, and promote clear, radiant skin.',
+        price: 1080,
+        specTop: '60 Capsules',
+        specSub: '500 mg Per Capsule',
+        extractBanner: 'NEEM LEAF POWDER',
+        ingredient: 'Pure Azadirachta Indica (Neem) Leaf Powder',
+        potency: '500 mg',
+        bottleColor: 0x4e8d28,
+        capColor: 0x2c5e12,
+        bandColor: '#6ab036',
+        capsuleTop: 0x4e8d28,
+        capsuleBottom: 0xf6fbf5,
+        labelBullets: [
+          'EFFECTIVE BLOOD PURIFIER',
+          'DETOXIFIES LIVER',
+          'SUPPORTS DIGESTIVE HEALTH'
+        ],
+        benefitHeading: 'Why Choose GEL Neem Capsules?',
+        benefitIntro: 'Harvested from mature organic neem leaves to cleanse internal impurities and restore natural skin clarity.',
+        benefits: [
+          {
+            title: 'Effective Natural Blood Purifier',
+            text: 'Helps flush everyday metabolic toxins from the bloodstream for cleaner internal balance.'
+          },
+          {
+            title: 'Clear & Radiant Complexion (Shadab Chehra)',
+            text: 'Addresses blemishes and dullness from within by supporting healthy skin barrier function.'
+          },
+          {
+            title: 'Liver & Digestive Support',
+            text: 'Gentle bitter herbal compounds promote healthy liver enzyme activity and gut comfort.'
+          }
+        ]
+      },
+      ginger: {
+        id: 'ginger',
+        name: 'GINGER CAPSULES',
+        shortName: 'Ginger Capsules',
+        badge: 'METABOLISM & DIGESTION • 60 CAPSULES',
+        tagline: '"Khaya Piya Hazam Karo!!"',
+        urdu: 'کھایا پیا ہضم کرو!!',
+        desc: 'Concentrated Ginger Root Extract (350 mg per capsule) designed to accelerate sluggish digestion, boost natural metabolic rate, and support healthy weight management.',
+        price: 1080,
+        specTop: '60 Capsules',
+        specSub: '350 mg Per Capsule',
+        extractBanner: 'GINGER ROOT EXTRACT',
+        ingredient: 'Standardized Zingiber Officinale (Ginger) Root',
+        potency: '350 mg',
+        bottleColor: 0x9c8b1e,
+        capColor: 0x6b5e10,
+        bandColor: '#b5a22b',
+        capsuleTop: 0x9c8b1e,
+        capsuleBottom: 0xfdfbef,
+        labelBullets: [
+          'BOOSTS WEIGHT LOSS',
+          'ENHANCES METABOLISM',
+          'IMPROVES DIGESTION'
+        ],
+        benefitHeading: 'Why Choose GEL Ginger Capsules?',
+        benefitIntro: 'Warming root extract standardized for active gingerols without stomach irritation.',
+        benefits: [
+          {
+            title: 'Rapid Digestive Relief (Khaya Piya Hazam)',
+            text: 'Relieves post-meal heaviness, bloating, and sluggish digestion naturally.'
+          },
+          {
+            title: 'Enhances Thermogenic Metabolism',
+            text: 'Encourages efficient calorie utilization and steady daily energy levels.'
+          },
+          {
+            title: 'Supports Healthy Weight Management',
+            text: 'Pairs with balanced nutrition to reduce water retention and curb cravings.'
+          }
+        ]
+      },
+      saw: {
+        id: 'saw',
+        name: 'SAW PALMETTO CAPSULES',
+        shortName: 'Saw Palmetto',
+        badge: "PROSTATE & MEN'S WELLNESS • 60 CAPSULES",
+        tagline: '"Chhota Prostate, Bari Aasani"',
+        urdu: 'چھوٹا پروسٹیٹ، بڑی آسانی',
+        desc: 'Standardized Saw Palmetto Extract (500 mg per capsule) formulated to support healthy prostate size, promote comfortable urinary flow, and boost male stamina and vitality.',
+        price: 1080,
+        specTop: '60 Capsules',
+        specSub: '500 mg Per Capsule',
+        extractBanner: 'SAW PALMETTO EXTRACT',
+        ingredient: 'Serenoa Repens (Saw Palmetto) Berry Extract',
+        potency: '500 mg',
+        bottleColor: 0x145a28,
+        capColor: 0x0b3f1a,
+        bandColor: '#1f7a38',
+        capsuleTop: 0x145a28,
+        capsuleBottom: 0xf2faf4,
+        labelBullets: [
+          'SUPPORTS PROSTATE HEALTH',
+          'BOOSTS LIBIDO & PERFORMANCE',
+          'SUPPORTS URINARY HEALTH'
+        ],
+        benefitHeading: 'Why Choose GEL Saw Palmetto?',
+        benefitIntro: 'Targeted herbal support for men seeking long-term prostate comfort, urinary ease, and daily vigor.',
+        benefits: [
+          {
+            title: 'Supports Healthy Prostate Size',
+            text: 'Rich in natural plant fatty acids and sterols that nourish normal prostate tissue.'
+          },
+          {
+            title: 'Comfortable Urinary Flow',
+            text: 'Reduces nighttime interruptions and supports complete, effortless urinary comfort.'
+          },
+          {
+            title: 'Boosts Male Stamina & Performance',
+            text: 'Helps maintain healthy hormonal balance and enduring physical vitality.'
+          }
+        ]
+      }
+    };
+
+    let currentProductKey = 'neem';
+    const bag = { neem: 1 };
+
+    // ---------------------------------------------------------
+    // 2. THREE.JS SCENE SETUP (Crisp Studio, Zero Milky Fog)
+    // ---------------------------------------------------------
+    const container = document.getElementById('bottle-stage');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      36,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+    camera.position.set(0, 0.45, 7.6);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.96; // Balanced so colors stay rich & saturated
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    container.appendChild(renderer.domElement);
+
+    // Balanced Studio Lighting (Crisp highlights, rich botanical shadows)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.85);
+    keyLight.position.set(4.5, 6.5, 5.5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xdcfce7, 1.15);
+    rimLight.position.set(-5.0, 4.0, -4.0);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0xfef9c3, 0.55);
+    fillLight.position.set(-3.5, -1.5, 4.5);
+    scene.add(fillLight);
+
+    // Master Group positioned cleanly on the right side on desktop
+    const stageGroup = new THREE.Group();
+    scene.add(stageGroup);
+
+    // Subtle botanical pedestal disc beneath the bottle
+    const discGeo = new THREE.CylinderGeometry(1.45, 1.55, 0.12, 64);
+    const discMat = new THREE.MeshStandardMaterial({
+      color: 0xdff2e3,
+      roughness: 0.45,
+      metalness: 0.05
+    });
+    const pedestal = new THREE.Mesh(discGeo, discMat);
+    pedestal.position.y = -1.52;
+    stageGroup.add(pedestal);
+
+    const ringGeo = new THREE.TorusGeometry(1.48, 0.022, 16, 64);
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: 0x237a37,
+      roughness: 0.35
+    });
+    const pedestalRing = new THREE.Mesh(ringGeo, ringMat);
+    pedestalRing.rotation.x = Math.PI / 2;
+    pedestalRing.position.y = -1.46;
+    stageGroup.add(pedestalRing);
+
+    // ---------------------------------------------------------
+    // 3. PROCEDURAL HIGH-RES BOTTLE LABEL TEXTURE GENERATOR
+    // ---------------------------------------------------------
+    function createLabelTexture(prod) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2048;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+
+      // Pure white label stock
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle top and bottom trim lines
+      ctx.fillStyle = prod.bandColor;
+      ctx.fillRect(0, 0, canvas.width, 16);
+      ctx.fillRect(0, canvas.height - 16, canvas.width, 16);
+
+      // Front label centered at u = 0.5 (x = 1024)
+      const cx = 1024;
+
+      // Top specs ("60 Capsules / 500 mg Per Capsule")
+      ctx.fillStyle = '#1f2937';
+      ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(prod.specTop, cx - 185, 155);
+      ctx.fillText(prod.specSub, cx - 185, 195);
+
+      // Product Title
+      ctx.fillStyle = '#111827';
+      ctx.textAlign = 'left';
+      if (prod.id === 'saw') {
+        ctx.font = '800 76px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('SAW PALMETTO', cx - 385, 345);
+        ctx.fillStyle = prod.bandColor;
+        ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('CAPSULES', cx - 125, 405);
+      } else {
+        ctx.font = '800 94px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(prod.id.toUpperCase(), cx - 375, 345);
+        ctx.fillStyle = prod.bandColor;
+        ctx.font = '800 46px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('CAPSULES', cx - 155, 405);
+      }
+
+      // Botanical Artwork on Right Side of Front Label
+      ctx.save();
+      ctx.translate(cx + 225, 310);
+      if (prod.id === 'neem') {
+        // Neem Leaf Cluster
+        ctx.strokeStyle = '#3f7d20';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(0, 110);
+        ctx.quadraticCurveTo(-10, 0, 15, -120);
+        ctx.stroke();
+        const leafAngles = [-0.9, -0.5, -0.1, 0.4, 0.85, 1.3, -1.3];
+        leafAngles.forEach((ang, idx) => {
+          ctx.save();
+          ctx.translate(idx % 2 === 0 ? -4 : 6, -70 + idx * 24);
+          ctx.rotate(ang);
+          ctx.fillStyle = idx % 2 === 0 ? '#5ea832' : '#468821';
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(48, -24, 110, 0);
+          ctx.quadraticCurveTo(48, 24, 0, 0);
+          ctx.fill();
+          ctx.restore();
+        });
+      } else if (prod.id === 'ginger') {
+        // Ginger Root Rhizome
+        const grad = ctx.createRadialGradient(-10, -10, 10, 0, 0, 120);
+        grad.addColorStop(0, '#e8cfa0');
+        grad.addColorStop(0.65, '#c7a467');
+        grad.addColorStop(1, '#9c7a42');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(-15, 25, 85, 44, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(45, -25, 52, 34, 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(-45, -35, 38, 26, -0.6, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Saw Palmetto Fan Frond
+        ctx.strokeStyle = '#145a28';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(0, 125);
+        ctx.lineTo(0, 10);
+        ctx.stroke();
+        for (let i = -7; i <= 7; i++) {
+          const a = i * 0.16;
+          ctx.save();
+          ctx.translate(0, 15);
+          ctx.rotate(a);
+          ctx.fillStyle = i % 2 === 0 ? '#1b7334' : '#114d22';
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-7, -135);
+          ctx.lineTo(0, -155);
+          ctx.lineTo(7, -135);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+
+      // Colored Horizontal Extract Banner
+      ctx.fillStyle = prod.bandColor;
+      ctx.fillRect(cx - 420, 465, 840, 68);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(prod.extractBanner, cx, 511);
+
+      // Capsule Icon under Banner
+      ctx.save();
+      ctx.translate(cx - 20, 595);
+      ctx.fillStyle = prod.bandColor;
+      ctx.beginPath();
+      ctx.roundRect(-55, -22, 110, 44, 22);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(-48, -15, 48, 30, 15);
+      ctx.fill();
+      ctx.restore();
+
+      // Bottom-Left Benefit Lines
+      ctx.fillStyle = prod.bandColor;
+      ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      prod.labelBullets.forEach((line, idx) => {
+        ctx.fillText(line, cx - 385, 725 + idx * 36);
+      });
+
+      // Bottom-Right Green Eternal Life Circular Logo
+      drawGelLogoOnCanvas(ctx, cx + 275, 760, 82);
+
+      // Back Side Supplement Facts Panel (at x = 320 and x = 1728)
+      [310, 1738].forEach((bx) => {
+        ctx.strokeStyle = '#145323';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(bx - 210, 160, 420, 680);
+
+        ctx.fillStyle = '#145323';
+        ctx.fillRect(bx - 210, 160, 420, 74);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SUPPLEMENT FACTS', bx, 208);
+
+        ctx.fillStyle = '#111827';
+        ctx.textAlign = 'left';
+        ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Serving Size: 1 Capsule', bx - 185, 285);
+        ctx.fillText('Servings Per Bottle: 60', bx - 185, 325);
+
+        ctx.fillStyle = prod.bandColor;
+        ctx.fillRect(bx - 190, 355, 380, 8);
+
+        ctx.fillStyle = '#111827';
+        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(prod.extractBanner, bx - 185, 415);
+        ctx.fillText(prod.potency + ' *', bx + 95, 415);
+
+        ctx.font = '500 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#374151';
+        ctx.fillText('* Daily Value not established.', bx - 185, 480);
+        ctx.fillText('100% Pure Herbal Powder.', bx - 185, 520);
+        ctx.fillText('No artificial colors or fillers.', bx - 185, 560);
+        ctx.fillText('Suggested Use: 1-2 capsules', bx - 185, 625);
+        ctx.fillText('daily with water after meals.', bx - 185, 660);
+
+        ctx.fillStyle = '#145323';
+        ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('www.gelorganics.com', bx - 185, 785);
+      });
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return tex;
+    }
+
+    function drawGelLogoOnCanvas(ctx, x, y, radius) {
+      ctx.save();
+      ctx.translate(x, y);
+      const segments = 16;
+      for (let i = 0; i < segments; i++) {
+        const a0 = (i / segments) * Math.PI * 2;
+        const a1 = ((i + 1) / segments) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, a0, a1);
+        ctx.closePath();
+        ctx.fillStyle = i % 2 === 0 ? '#6ab036' : '#145323';
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.66, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      ctx.fillStyle = '#237a37';
+      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('green', 0, -16);
+      ctx.fillStyle = '#6ab036';
+      ctx.fillText('eternal', 0, 4);
+      ctx.fillStyle = '#145323';
+      ctx.font = 'italic 700 32px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('life', 0, 32);
+      ctx.restore();
+    }
+
+    // ---------------------------------------------------------
+    // 4. HOLLOW-NECK SUPPLEMENT BOTTLE, CAP & CAPSULES
+    // ---------------------------------------------------------
+    const bottleGroup = new THREE.Group();
+    stageGroup.add(bottleGroup);
+
+    // Lathe profile with hollow neck & open mouth so capsules emerge cleanly
+    const bottlePoints = [
+      new THREE.Vector2(0.0, -1.40),
+      new THREE.Vector2(0.84, -1.40),
+      new THREE.Vector2(0.92, -1.30),
+      new THREE.Vector2(0.92, 0.88),
+      new THREE.Vector2(0.86, 1.06),
+      new THREE.Vector2(0.72, 1.18),
+      new THREE.Vector2(0.72, 1.44),
+      new THREE.Vector2(0.61, 1.44), // Hollow inner neck wall
+      new THREE.Vector2(0.61, 0.95),
+      new THREE.Vector2(0.0, 0.95)
+    ];
+
+    const bottleGeo = new THREE.LatheGeometry(bottlePoints, 72);
+    const bottleMat = new THREE.MeshPhysicalMaterial({
+      color: PRODUCTS.neem.bottleColor,
+      roughness: 0.28,
+      metalness: 0.02,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.18,
+      side: THREE.DoubleSide
+    });
+    const bottleMesh = new THREE.Mesh(bottleGeo, bottleMat);
+    bottleGroup.add(bottleMesh);
+
+    // Wrap-Around Label Cylinder
+    const labelGeo = new THREE.CylinderGeometry(
+      0.924,
+      0.924,
+      1.96,
+      72,
+      1,
+      true
+    );
+    const labelMat = new THREE.MeshStandardMaterial({
+      map: createLabelTexture(PRODUCTS.neem),
+      roughness: 0.52,
+      metalness: 0.0
+    });
+    const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+    labelMesh.position.y = -0.22;
+    labelMesh.rotation.y = -Math.PI / 2; // Align front u=0.5 directly toward camera +Z
+    bottleGroup.add(labelMesh);
+
+    // Ribbed Screw Cap
+    const capGroup = new THREE.Group();
+    capGroup.position.set(0, 1.44, 0);
+    bottleGroup.add(capGroup);
+
+    const capMat = new THREE.MeshPhysicalMaterial({
+      color: PRODUCTS.neem.capColor,
+      roughness: 0.34,
+      metalness: 0.04,
+      clearcoat: 0.35
+    });
+
+    const capCoreGeo = new THREE.CylinderGeometry(0.76, 0.77, 0.44, 64);
+    const capCore = new THREE.Mesh(capCoreGeo, capMat);
+    capCore.position.y = 0.22;
+    capGroup.add(capCore);
+
+    // Fine vertical grip ribs around cap
+    const ribGeo = new THREE.BoxGeometry(0.022, 0.36, 0.03);
+    for (let r = 0; r < 48; r++) {
+      const ang = (r / 48) * Math.PI * 2;
+      const rib = new THREE.Mesh(ribGeo, capMat);
+      rib.position.set(Math.cos(ang) * 0.765, 0.22, Math.sin(ang) * 0.765);
+      rib.rotation.y = -ang;
+      capGroup.add(rib);
+    }
+
+    // ---------------------------------------------------------
+    // 5. INDIVIDUAL STAGGERED CAPSULES (No Beehive Clumping!)
+    // ---------------------------------------------------------
+    const CAPSULE_COUNT = 9;
+    const capsules = [];
+
+    const capTopMat = new THREE.MeshPhysicalMaterial({
+      color: PRODUCTS.neem.capsuleTop,
+      roughness: 0.22,
+      clearcoat: 0.75,
+      clearcoatRoughness: 0.12
+    });
+
+    const capBotMat = new THREE.MeshPhysicalMaterial({
+      color: PRODUCTS.neem.capsuleBottom,
+      roughness: 0.25,
+      clearcoat: 0.7,
+      clearcoatRoughness: 0.14
+    });
+
+    function buildSingleCapsule() {
+      const g = new THREE.Group();
+      const radius = 0.115;
+      const halfLen = 0.14;
+
+      // Upper colored half-capsule
+      const topCyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius, radius, halfLen, 24),
+        capTopMat
+      );
+      topCyl.position.y = halfLen * 0.5;
+      const topDome = new THREE.Mesh(
+        new THREE.SphereGeometry(radius, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+        capTopMat
+      );
+      topDome.position.y = halfLen;
+
+      // Lower off-white half-capsule
+      const botCyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius * 0.97, radius * 0.97, halfLen, 24),
+        capBotMat
+      );
+      botCyl.position.y = -halfLen * 0.5;
+      const botDome = new THREE.Mesh(
+        new THREE.SphereGeometry(radius * 0.97, 24, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+        capBotMat
+      );
+      botDome.position.y = -halfLen;
+
+      g.add(topCyl, topDome, botCyl, botDome);
+      return g;
+    }
+
+    const goldenAngle = 2.3999632; // ~137.5 deg ensures wide, even spatial dispersion
+    for (let i = 0; i < CAPSULE_COUNT; i++) {
+      const mesh = buildSingleCapsule();
+      const angle = i * goldenAngle + 0.4;
+      // Wide radial spread (1.18 to 1.88 units from center) so capsules never touch
+      const targetRadius = 1.18 + (i % 3) * 0.34;
+      const targetY = 1.62 + i * 0.19;
+
+      mesh.userData = {
+        index: i,
+        angle,
+        targetRadius,
+        targetY,
+        tiltX: ((i % 3) - 1) * 0.48 + 0.25,
+        tiltZ: ((i % 4) - 1.5) * 0.42,
+        phaseOffset: i * 1.45
+      };
+
+      mesh.position.set(0, -0.35, 0);
+      mesh.visible = false;
+      bottleGroup.add(mesh);
+      capsules.push(mesh);
+    }
+
+    // Subtle floating botanical leaves around the scene
+    const leaves = [];
+    const leafShape = new THREE.Shape();
+    leafShape.moveTo(0, 0);
+    leafShape.quadraticCurveTo(0.14, 0.12, 0.32, 0);
+    leafShape.quadraticCurveTo(0.14, -0.12, 0, 0);
+    const leafGeo = new THREE.ShapeGeometry(leafShape);
+    const leafMat = new THREE.MeshStandardMaterial({
+      color: 0x5ea832,
+      roughness: 0.55,
+      side: THREE.DoubleSide
+    });
+
+    for (let l = 0; l < 10; l++) {
+      const leaf = new THREE.Mesh(leafGeo, leafMat);
+      const a = (l / 10) * Math.PI * 2;
+      const rad = 1.85 + (l % 3) * 0.45;
+      leaf.position.set(
+        Math.cos(a) * rad,
+        -0.9 + (l % 5) * 0.55,
+        Math.sin(a) * rad - 0.3
+      );
+      leaf.rotation.set(Math.random() * 2, Math.random() * 2, Math.random() * 2);
+      leaf.userData = { baseY: leaf.position.y, speed: 0.6 + (l % 4) * 0.2, offset: l };
+      stageGroup.add(leaf);
+      leaves.push(leaf);
+    }
+
+    // ---------------------------------------------------------
+    // 6. PRODUCT SWITCHING & UI SYNCHRONIZATION
+    // ---------------------------------------------------------
+    function selectProduct(key) {
+      const prod = PRODUCTS[key];
+      if (!prod) return;
+      currentProductKey = key;
+
+      // Update active buttons in header & hero
+      document.querySelectorAll('[data-product]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.product === key);
+      });
+
+      // Update 3D materials & label
+      bottleMat.color.setHex(prod.bottleColor);
+      capMat.color.setHex(prod.capColor);
+      capTopMat.color.setHex(prod.capsuleTop);
+      capBotMat.color.setHex(prod.capsuleBottom);
+
+      const oldMap = labelMat.map;
+      labelMat.map = createLabelTexture(prod);
+      labelMat.needsUpdate = true;
+      if (oldMap) oldMap.dispose();
+
+      // Update Hero Copy
+      document.getElementById('hero-badge').textContent = prod.badge;
+      document.getElementById('hero-title').textContent = prod.name;
+      document.getElementById('hero-tagline').textContent = prod.tagline;
+      document.getElementById('hero-urdu').textContent = prod.urdu;
+      document.getElementById('hero-desc').textContent = prod.desc;
+      document.getElementById('hero-price').textContent = `PKR ${prod.price.toLocaleString()}`;
+      document.getElementById('add-bottom-btn').textContent = `Order ${prod.shortName} — PKR ${prod.price.toLocaleString()}`;
+
+      // Update Benefits Section
+      document.getElementById('benefit-heading').textContent = prod.benefitHeading;
+      document.getElementById('benefit-intro').textContent = prod.benefitIntro;
+      const listEl = document.getElementById('benefit-list');
+      listEl.innerHTML = prod.benefits
+        .map(
+          (b) => `
+          <div class="benefit-item">
+            <h4>${b.title}</h4>
+            <p>${b.text}</p>
+          </div>`
+        )
+        .join('');
+
+      // Update Supplement Facts Table
+      document.getElementById('facts-tbody').innerHTML = `
+        <tr>
+          <td><strong>${prod.ingredient}</strong></td>
+          <td>${prod.potency}</td>
+          <td>60 Capsules</td>
+        </tr>
+        <tr>
+          <td>Vegetable Cellulose Capsule Shell</td>
+          <td>100% Halal</td>
+          <td>Pure Plant Origin</td>
+        </tr>
+      `;
+    }
+
+    document.querySelectorAll('[data-product]').forEach((btn) => {
+      btn.addEventListener('click', () => selectProduct(btn.dataset.product));
+    });
+
+    // ---------------------------------------------------------
+    // 7. INTERACTIVE DRAG ROTATION & SCROLL CHOREOGRAPHY
+    // ---------------------------------------------------------
+    let isDragging = false;
+    let prevPointerX = 0;
+    let userYaw = 0;
+    let targetUserYaw = 0;
+
+    container.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      prevPointerX = e.clientX;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const deltaX = e.clientX - prevPointerX;
+      prevPointerX = e.clientX;
+      targetUserYaw += deltaX * 0.008;
+    });
+
+    window.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function updateResponsiveStagePosition() {
+      if (window.innerWidth > 960) {
+        stageGroup.position.x = 1.65;
+        stageGroup.scale.setScalar(1.0);
+      } else {
+        stageGroup.position.x = 0;
+        stageGroup.scale.setScalar(0.76);
+      }
+    }
+    updateResponsiveStagePosition();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      updateResponsiveStagePosition();
+    });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+
+      // Normalized scroll progress (0 at top -> 1 at bottom)
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollP = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+
+      // Smooth drag yaw + gentle idle breathing
+      userYaw += (targetUserYaw - userYaw) * 0.08;
+      bottleGroup.rotation.y = userYaw + Math.sin(elapsed * 0.55) * 0.14;
+      bottleGroup.position.y = Math.sin(elapsed * 1.1) * 0.045;
+
+      // Stage 1: Cap unscrews cleanly and lifts up-right out of the way
+      const capLift = smoothstep(0.04, 0.34, scrollP);
+      capGroup.position.y = 1.44 + capLift * 1.65;
+      capGroup.position.x = capLift * 0.68;
+      capGroup.position.z = -capLift * 0.32;
+      capGroup.rotation.y = capLift * Math.PI * 3.0;
+      capGroup.rotation.z = -capLift * 0.26;
+
+      // Stage 2: Capsules emerge ONE BY ONE and spread out wide (never clumping!)
+      capsules.forEach((cap) => {
+        const d = cap.userData;
+        const start = 0.14 + d.index * 0.045;
+        const localP = smoothstep(start, start + 0.42, scrollP);
+
+        if (localP <= 0.001) {
+          cap.visible = false;
+          return;
+        }
+        cap.visible = true;
+
+        // First 42% of localP: rise straight up inside open center neck until clear of lip
+        // Remaining 58%: glide outward in a wide golden-angle halo around upper bottle
+        const riseP = smoothstep(0.0, 0.42, localP);
+        const spreadP = smoothstep(0.38, 1.0, localP);
+
+        const yClearLip = 0.35 + riseP * 1.25; // reaches y = 1.60 (well above lip at 1.44)
+        const finalY = yClearLip + spreadP * (d.targetY - 1.60) + Math.sin(elapsed * 1.4 + d.phaseOffset) * 0.06 * spreadP;
+
+        const currentRadius = spreadP * d.targetRadius;
+        const currentAngle = d.angle + elapsed * 0.18 * spreadP;
+
+        cap.position.set(
+          Math.cos(currentAngle) * currentRadius,
+          finalY,
+          Math.sin(currentAngle) * currentRadius
+        );
+
+        cap.rotation.x = spreadP * (d.tiltX + Math.sin(elapsed * 1.1 + d.phaseOffset) * 0.18);
+        cap.rotation.z = spreadP * (d.tiltZ + Math.cos(elapsed * 0.9 + d.phaseOffset) * 0.18);
+        cap.rotation.y = elapsed * 0.4 + d.phaseOffset;
+      });
+
+      // Gentle ambient leaf motion
+      leaves.forEach((leaf) => {
+        const ld = leaf.userData;
+        leaf.position.y = ld.baseY + Math.sin(elapsed * ld.speed + ld.offset) * 0.14;
+        leaf.rotation.z += 0.004;
+      });
+
+      renderer.render(scene, camera);
+    }
+
+    // ---------------------------------------------------------
+    // 8. SHOPPING BAG DRAWER LOGIC
+    // ---------------------------------------------------------
+    const drawer = document.getElementById('bag-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    function openBag() {
+      renderBag();
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+    }
+
+    function closeBag() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+
+    function addToBag(key) {
+      bag[key] = (bag[key] || 0) + 1;
+      updateBagCount();
+      openBag();
+    }
+
+    function updateBagCount() {
+      const totalQty = Object.values(bag).reduce((a, b) => a + b, 0);
+      document.getElementById('bag-count').textContent = totalQty;
+    }
+
+    function renderBag() {
+      const itemsEl = document.getElementById('bag-items');
+      const keys = Object.keys(bag).filter((k) => bag[k] > 0);
+      let total = 0;
+
+      if (keys.length === 0) {
+        itemsEl.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:32px 0;">Your wellness bag is currently empty.</p>`;
+        document.getElementById('bag-total').textContent = 'PKR 0';
+        return;
+      }
+
+      itemsEl.innerHTML = keys
+        .map((k) => {
+          const p = PRODUCTS[k];
+          const qty = bag[k];
+          const lineTotal = p.price * qty;
+          total += lineTotal;
+          return `
+            <div class="bag-item">
+              <div class="bag-item-info">
+                <h4>${p.shortName}</h4>
+                <span>PKR ${p.price.toLocaleString()} × ${qty} = <strong>PKR ${lineTotal.toLocaleString()}</strong></span>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" data-act="dec" data-key="${k}">−</button>
+                <strong>${qty}</strong>
+                <button class="qty-btn" data-act="inc" data-key="${k}">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('bag-total').textContent = `PKR ${total.toLocaleString()}`;
+
+      itemsEl.querySelectorAll('.qty-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          if (btn.dataset.act === 'inc') bag[k] = (bag[k] || 0) + 1;
+          else bag[k] = Math.max(0, (bag[k] || 0) - 1);
+          updateBagCount();
+          renderBag();
+        });
+      });
+    }
+
+    document.getElementById('open-bag-btn').addEventListener('click', openBag);
+    document.getElementById('close-bag-btn').addEventListener('click', closeBag);
+    backdrop.addEventListener('click', closeBag);
+
+    document.getElementById('add-current-btn').addEventListener('click', () => addToBag(currentProductKey));
+    document.getElementById('add-bottom-btn').addEventListener('click', () => addToBag(currentProductKey));
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      const keys = Object.keys(bag).filter((k) => bag[k] > 0);
+      if (keys.length === 0) return;
+      const summary = keys.map((k) => `${bag[k]}x ${PRODUCTS[k].shortName}`).join(', ');
+      alert(`Thank you for choosing GEL Organics (Green Eternal Life)!\n\nOrder Summary: ${summary}\nOur Islamabad wellness team will confirm your Cash on Delivery dispatch at 0333 1332278.`);
+    });
+
+    // Initialize default selection & start loop
+    selectProduct('neem');
+    updateBagCount();
+    animate();
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>GEL Organics — Green Eternal Life | Natural Herbal Supplements</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,6 +35,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-dark);
       background: var(--bg-soft);
+      overflow-x: hidden;
     }
 
     body {
@@ -42,7 +43,7 @@
       background: linear-gradient(180deg, #eef8f0 0%, #ffffff 45%, #eaf6ec 100%);
     }
 
-    /* Full-screen clean bottle stage with NO white fog or barrier overlay */
+    /* Full-screen clean bottle stage */
     #bottle-stage {
       position: fixed;
       inset: 0;
@@ -51,6 +52,8 @@
       z-index: 1;
       pointer-events: auto;
       cursor: grab;
+      /* Allow vertical page scroll while letting JS capture horizontal finger spin */
+      touch-action: pan-y;
     }
 
     #bottle-stage:active {
@@ -64,28 +67,29 @@
       left: 0;
       right: 0;
       z-index: 50;
-      background: rgba(20, 83, 35, 0.96);
+      background: rgba(20, 83, 35, 0.97);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       padding: 12px 4%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       box-shadow: 0 8px 28px rgba(12, 56, 22, 0.18);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--white);
+      min-width: 0;
     }
 
     .brand-mark {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: var(--white);
       padding: 3px;
@@ -97,7 +101,7 @@
     }
 
     .brand-text h1 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       color: var(--white);
@@ -106,9 +110,9 @@
 
     .brand-text span {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: #a7f3b8;
       text-transform: uppercase;
       margin-top: 2px;
@@ -121,8 +125,8 @@
       background: rgba(12, 56, 22, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 999px;
-      padding: 5px;
-      gap: 6px;
+      padding: 4px;
+      gap: 4px;
     }
 
     .switch-btn {
@@ -132,12 +136,13 @@
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 600;
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 7px;
       transition: all 0.25s ease;
       white-space: nowrap;
     }
@@ -155,10 +160,11 @@
     }
 
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .bag-btn {
@@ -166,16 +172,17 @@
       color: var(--white);
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
-      padding: 10px 20px;
+      padding: 9px 16px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       transition: transform 0.2s ease, background 0.2s ease;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
     }
 
     .bag-btn:hover {
@@ -186,13 +193,18 @@
     .bag-count {
       background: var(--white);
       color: var(--green-deep);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
-    /* Content Layer over the unobstructed right-side bottle */
+    /* Mobile-only drag hint pill */
+    .touch-hint {
+      display: none;
+    }
+
+    /* Content Layer */
     main {
       position: relative;
       z-index: 10;
@@ -268,7 +280,7 @@
 
     .hero-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.5rem, 4.2vw, 3.6rem);
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
       font-weight: 700;
       line-height: 0.98;
       letter-spacing: -0.01em;
@@ -280,7 +292,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 16px;
       padding: 12px 16px;
       background: rgba(255, 255, 255, 0.1);
@@ -289,38 +302,38 @@
     }
 
     .tagline-roman {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: #bef264;
     }
 
     .tagline-urdu {
       font-family: 'Noto Nastaliq Urdu', serif;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--white);
       direction: rtl;
     }
 
     .hero-desc {
-      font-size: 0.96rem;
-      line-height: 1.65;
+      font-size: 0.95rem;
+      line-height: 1.62;
       color: #e2f5e6;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     /* Mini Formula Selector inside Hero */
     .mini-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 8px;
+      margin-bottom: 22px;
     }
 
     .mini-card {
       background: rgba(255, 255, 255, 0.08);
       border: 1.5px solid rgba(255, 255, 255, 0.18);
       border-radius: 14px;
-      padding: 12px 10px;
+      padding: 10px 8px;
       cursor: pointer;
       text-align: left;
       color: var(--white);
@@ -340,14 +353,15 @@
 
     .mini-card strong {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      margin-top: 6px;
+      margin-top: 5px;
+      line-height: 1.2;
     }
 
     .mini-card span {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       opacity: 0.82;
       margin-top: 2px;
     }
@@ -357,8 +371,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-top: 18px;
+      gap: 12px;
+      padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
 
@@ -366,7 +380,7 @@
       display: inline-block;
       background: #ef4444;
       color: var(--white);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 6px;
@@ -374,16 +388,16 @@
     }
 
     .price-box .price-main {
-      font-size: 1.55rem;
+      font-size: 1.48rem;
       font-weight: 800;
       color: var(--white);
     }
 
     .price-box .price-old {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: #a7f3b8;
       text-decoration: line-through;
-      margin-left: 6px;
+      margin-left: 5px;
       font-weight: 500;
     }
 
@@ -392,13 +406,14 @@
       color: var(--white);
       border: none;
       border-radius: 14px;
-      padding: 15px 24px;
+      padding: 14px 22px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.22s ease;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
     }
 
     .cta-primary:hover {
@@ -409,7 +424,7 @@
     /* Section 2: Capsule Release & Key Benefits */
     .section-heading {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.35rem;
+      font-size: clamp(1.95rem, 3.5vw, 2.35rem);
       font-weight: 700;
       line-height: 1.08;
       margin-bottom: 12px;
@@ -423,27 +438,27 @@
     .benefit-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 20px;
+      gap: 12px;
+      margin-top: 18px;
     }
 
     .benefit-item {
       background: var(--white);
       border-left: 5px solid var(--green-bright);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       box-shadow: 0 6px 18px rgba(20, 83, 35, 0.06);
     }
 
     .benefit-item h4 {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--green-deep);
       margin-bottom: 4px;
     }
 
     .benefit-item p {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       line-height: 1.5;
     }
@@ -452,7 +467,7 @@
     .facts-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 18px 0 22px;
+      margin: 16px 0 20px;
       background: var(--white);
       border-radius: 14px;
       overflow: hidden;
@@ -460,9 +475,9 @@
 
     .facts-table th,
     .facts-table td {
-      padding: 12px 16px;
+      padding: 11px 12px;
       text-align: left;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       border-bottom: 1px solid var(--sage-light);
     }
 
@@ -471,8 +486,8 @@
       color: var(--white);
       font-weight: 700;
       text-transform: uppercase;
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
     }
 
     .facts-table tr:last-child td {
@@ -482,24 +497,24 @@
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .trust-pill {
       background: var(--green-deep);
       color: var(--white);
       border-radius: 12px;
-      padding: 12px 10px;
+      padding: 10px 8px;
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
     .trust-pill span {
       display: block;
-      font-size: 1.1rem;
-      margin-bottom: 4px;
+      font-size: 1.05rem;
+      margin-bottom: 3px;
       color: #a3e635;
     }
 
@@ -509,7 +524,7 @@
       z-index: 20;
       background: var(--green-darkest);
       color: #d8f5de;
-      padding: 48px 5% 36px;
+      padding: 44px 5% 36px;
       border-top: 4px solid var(--green-bright);
     }
 
@@ -520,17 +535,17 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
 
     .footer-inner h3 {
       color: var(--white);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       margin-bottom: 6px;
     }
 
     .footer-inner p {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       opacity: 0.88;
       max-width: 520px;
       line-height: 1.55;
@@ -538,7 +553,7 @@
 
     .footer-contact {
       text-align: right;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       line-height: 1.7;
     }
 
@@ -585,14 +600,14 @@
     .drawer-header {
       background: var(--green-deep);
       color: var(--white);
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .drawer-header h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
     }
 
@@ -610,10 +625,10 @@
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 20px 24px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .bag-item {
@@ -628,13 +643,13 @@
     }
 
     .bag-item-info h4 {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--green-deep);
     }
 
     .bag-item-info span {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -656,7 +671,7 @@
     }
 
     .drawer-footer {
-      padding: 20px 24px;
+      padding: 18px 20px;
       background: var(--sage-light);
       border-top: 1px solid var(--sage-mid);
     }
@@ -665,21 +680,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--green-deep);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .checkout-btn {
       width: 100%;
-      padding: 15px;
+      padding: 14px;
       background: var(--green-deep);
       color: var(--white);
       border: none;
       border-radius: 14px;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -688,25 +703,169 @@
       background: var(--green-mid);
     }
 
+    /* ---------------------------------------------------------
+       MOBILE OPTIMIZATION (<= 960px)
+       --------------------------------------------------------- */
     @media (max-width: 960px) {
       header {
+        padding: 10px 12px;
+        gap: 8px;
         flex-wrap: wrap;
-        justify-content: center;
-        padding: 10px 3%;
+        justify-content: space-between;
       }
+
+      .brand {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand-text h1 {
+        font-size: 0.96rem;
+      }
+
+      .brand-text span {
+        font-size: 0.58rem;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .bag-btn {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+        gap: 6px;
+      }
+
+      /* Full-width 3-column grid so NO product pill ever clips off-screen */
       .product-switcher {
         order: 3;
         width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 3px;
+        gap: 3px;
+      }
+
+      .switch-btn {
+        padding: 8px 4px;
+        font-size: 0.72rem;
+        gap: 5px;
+        text-align: center;
+      }
+
+      .switch-btn .pill-suffix {
+        display: none;
+      }
+
+      /* Subtle interactive swipe indicator in upper bottle viewport */
+      .touch-hint {
+        display: flex;
+        align-items: center;
         justify-content: center;
-        overflow-x: auto;
+        gap: 6px;
+        position: fixed;
+        top: 108px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 15;
+        background: rgba(20, 83, 35, 0.82);
+        color: #e2f5e6;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 5px 12px;
+        border-radius: 999px;
+        pointer-events: none;
+        backdrop-filter: blur(6px);
       }
+
+      /* Leave top 46vh clear for the bottle & emerging capsules, place cards cleanly below */
       section {
-        padding-top: 165px;
-        align-items: flex-end;
+        min-height: auto;
+        padding: 46vh 12px 24px;
+        display: block;
       }
+
+      #sec-benefits,
+      #sec-facts {
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+
+      #sec-facts {
+        padding-bottom: 44px;
+      }
+
       .content-column {
         max-width: 100%;
       }
+
+      .card-green,
+      .card-sage,
+      .card-white {
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .pill-badge {
+        font-size: 0.66rem;
+        padding: 5px 11px;
+        margin-bottom: 12px;
+      }
+
+      .hero-title {
+        font-size: 2.05rem;
+      }
+
+      .tagline-row {
+        padding: 10px 12px;
+      }
+
+      .tagline-roman {
+        font-size: 0.92rem;
+      }
+
+      .tagline-urdu {
+        font-size: 1.02rem;
+      }
+
+      .mini-grid {
+        gap: 6px;
+      }
+
+      .mini-card {
+        padding: 9px 7px;
+      }
+
+      .mini-card strong {
+        font-size: 0.72rem;
+      }
+
+      .mini-card span {
+        font-size: 0.62rem;
+      }
+
+      .price-cta {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .price-box .price-main {
+        font-size: 1.32rem;
+      }
+
+      .cta-primary {
+        width: 100%;
+        text-align: center;
+        padding: 13px 16px;
+      }
+
       .footer-contact {
         text-align: left;
       }
@@ -724,11 +883,13 @@
   <!-- Unobstructed Bottle Canvas -->
   <div id="bottle-stage"></div>
 
+  <div class="touch-hint" id="touch-hint">↔ Swipe bottle to rotate • Scroll to open</div>
+
   <!-- Top Header with Direct 3-Product Selector -->
   <header>
     <a href="#top" class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 100 100" width="38" height="38">
+        <svg viewBox="0 0 100 100" width="34" height="34">
           <circle cx="50" cy="50" r="46" fill="none" stroke="#5ea832" stroke-width="14" stroke-dasharray="12 12" />
           <circle cx="50" cy="50" r="46" fill="none" stroke="#145323" stroke-width="14" stroke-dasharray="12 12" stroke-dashoffset="12" />
           <circle cx="50" cy="50" r="32" fill="#ffffff" />
@@ -745,10 +906,10 @@
 
     <nav class="product-switcher" aria-label="Choose Herbal Supplement">
       <button class="switch-btn active" data-product="neem">
-        <span class="dot" style="background:#5ea832;"></span> Neem Capsules
+        <span class="dot" style="background:#5ea832;"></span> Neem<span class="pill-suffix"> Capsules</span>
       </button>
       <button class="switch-btn" data-product="ginger">
-        <span class="dot" style="background:#b59e24;"></span> Ginger Capsules
+        <span class="dot" style="background:#b59e24;"></span> Ginger<span class="pill-suffix"> Capsules</span>
       </button>
       <button class="switch-btn" data-product="saw">
         <span class="dot" style="background:#145323;"></span> Saw Palmetto
@@ -756,7 +917,7 @@
     </nav>
 
     <button class="bag-btn" id="open-bag-btn">
-      <span>Your Bag</span>
+      <span>Bag</span>
       <span class="bag-count" id="bag-count">0</span>
     </button>
   </header>
@@ -781,12 +942,12 @@
           <div class="mini-grid">
             <button class="mini-card active" data-product="neem">
               <span class="dot" style="background:#7cc242;"></span>
-              <strong>Neem Capsules</strong>
+              <strong>Neem</strong>
               <span>500 mg • 60 Caps</span>
             </button>
             <button class="mini-card" data-product="ginger">
               <span class="dot" style="background:#d4bc35;"></span>
-              <strong>Ginger Capsules</strong>
+              <strong>Ginger</strong>
               <span>350 mg • 60 Caps</span>
             </button>
             <button class="mini-card" data-product="saw">
@@ -810,19 +971,17 @@
       </div>
     </section>
 
-    <!-- Section 2: Scroll Open Reveal & Clinical Benefits (Fresh Sage Green Card) -->
+    <!-- Section 2: Scroll Open Reveal & Key Benefits (Fresh Sage Green Card) -->
     <section id="sec-benefits">
       <div class="content-column">
         <div class="card-sage">
           <div class="pill-badge">PURE BOTANICAL POTENCY</div>
           <h3 class="section-heading" id="benefit-heading">Why Choose GEL Neem Capsules?</h3>
-          <p style="font-size:0.93rem; color:var(--text-muted); line-height:1.6;" id="benefit-intro">
+          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.58;" id="benefit-intro">
             Each vegetarian capsule delivers concentrated, additive-free herbal extract crafted under evidence-based integrative medicine standards.
           </p>
 
-          <div class="benefit-list" id="benefit-list">
-            <!-- Populated dynamically per selected product -->
-          </div>
+          <div class="benefit-list" id="benefit-list"></div>
         </div>
       </div>
     </section>
@@ -833,7 +992,7 @@
         <div class="card-white">
           <div class="pill-badge">SUPPLEMENT FACTS & DOSAGE</div>
           <h3 class="section-heading" id="facts-heading">Clean Label Transparency</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.55;">
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.55;">
             100% pure herbal powder encapsulated without artificial fillers, preservatives, or synthetic binders.
           </p>
 
@@ -845,9 +1004,7 @@
                 <th>Supply</th>
               </tr>
             </thead>
-            <tbody id="facts-tbody">
-              <!-- Populated dynamically -->
-            </tbody>
+            <tbody id="facts-tbody"></tbody>
           </table>
 
           <div class="trust-strip">
@@ -856,8 +1013,8 @@
             <div class="trust-pill"><span>PKR</span>Nationwide COD</div>
           </div>
 
-          <div style="margin-top:22px; display:flex; gap:12px;">
-            <button class="cta-primary" style="flex:1;" id="add-bottom-btn">Order Selected Bottle — PKR 1,080</button>
+          <div style="margin-top:18px;">
+            <button class="cta-primary" style="width:100%;" id="add-bottom-btn">Order Selected Bottle — PKR 1,080</button>
           </div>
         </div>
       </div>
@@ -900,7 +1057,7 @@
     import * as THREE from 'three';
 
     // ---------------------------------------------------------
-    // 1. PRODUCT CATALOG (Exact GEL Organics Formulas)
+    // 1. PRODUCT CATALOG
     // ---------------------------------------------------------
     const PRODUCTS = {
       neem: {
@@ -1032,7 +1189,7 @@
     const bag = { neem: 1 };
 
     // ---------------------------------------------------------
-    // 2. THREE.JS SCENE SETUP (Crisp Studio, Zero Milky Fog)
+    // 2. THREE.JS SCENE SETUP
     // ---------------------------------------------------------
     const container = document.getElementById('bottle-stage');
     const scene = new THREE.Scene();
@@ -1053,11 +1210,10 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.96; // Balanced so colors stay rich & saturated
+    renderer.toneMappingExposure = 0.96;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
-    // Balanced Studio Lighting (Crisp highlights, rich botanical shadows)
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
     scene.add(ambientLight);
 
@@ -1073,11 +1229,9 @@
     fillLight.position.set(-3.5, -1.5, 4.5);
     scene.add(fillLight);
 
-    // Master Group positioned cleanly on the right side on desktop
     const stageGroup = new THREE.Group();
     scene.add(stageGroup);
 
-    // Subtle botanical pedestal disc beneath the bottle
     const discGeo = new THREE.CylinderGeometry(1.45, 1.55, 0.12, 64);
     const discMat = new THREE.MeshStandardMaterial({
       color: 0xdff2e3,
@@ -1107,26 +1261,21 @@
       canvas.height = 1024;
       const ctx = canvas.getContext('2d');
 
-      // Pure white label stock
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle top and bottom trim lines
       ctx.fillStyle = prod.bandColor;
       ctx.fillRect(0, 0, canvas.width, 16);
       ctx.fillRect(0, canvas.height - 16, canvas.width, 16);
 
-      // Front label centered at u = 0.5 (x = 1024)
       const cx = 1024;
 
-      // Top specs ("60 Capsules / 500 mg Per Capsule")
       ctx.fillStyle = '#1f2937';
       ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(prod.specTop, cx - 185, 155);
       ctx.fillText(prod.specSub, cx - 185, 195);
 
-      // Product Title
       ctx.fillStyle = '#111827';
       ctx.textAlign = 'left';
       if (prod.id === 'saw') {
@@ -1143,11 +1292,9 @@
         ctx.fillText('CAPSULES', cx - 155, 405);
       }
 
-      // Botanical Artwork on Right Side of Front Label
       ctx.save();
       ctx.translate(cx + 225, 310);
       if (prod.id === 'neem') {
-        // Neem Leaf Cluster
         ctx.strokeStyle = '#3f7d20';
         ctx.lineWidth = 6;
         ctx.beginPath();
@@ -1168,7 +1315,6 @@
           ctx.restore();
         });
       } else if (prod.id === 'ginger') {
-        // Ginger Root Rhizome
         const grad = ctx.createRadialGradient(-10, -10, 10, 0, 0, 120);
         grad.addColorStop(0, '#e8cfa0');
         grad.addColorStop(0.65, '#c7a467');
@@ -1184,7 +1330,6 @@
         ctx.ellipse(-45, -35, 38, 26, -0.6, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Saw Palmetto Fan Frond
         ctx.strokeStyle = '#145a28';
         ctx.lineWidth = 5;
         ctx.beginPath();
@@ -1209,7 +1354,6 @@
       }
       ctx.restore();
 
-      // Colored Horizontal Extract Banner
       ctx.fillStyle = prod.bandColor;
       ctx.fillRect(cx - 420, 465, 840, 68);
       ctx.fillStyle = '#ffffff';
@@ -1217,7 +1361,6 @@
       ctx.textAlign = 'center';
       ctx.fillText(prod.extractBanner, cx, 511);
 
-      // Capsule Icon under Banner
       ctx.save();
       ctx.translate(cx - 20, 595);
       ctx.fillStyle = prod.bandColor;
@@ -1230,7 +1373,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Bottom-Left Benefit Lines
       ctx.fillStyle = prod.bandColor;
       ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
@@ -1238,10 +1380,8 @@
         ctx.fillText(line, cx - 385, 725 + idx * 36);
       });
 
-      // Bottom-Right Green Eternal Life Circular Logo
       drawGelLogoOnCanvas(ctx, cx + 275, 760, 82);
 
-      // Back Side Supplement Facts Panel (at x = 320 and x = 1728)
       [310, 1738].forEach((bx) => {
         ctx.strokeStyle = '#145323';
         ctx.lineWidth = 5;
@@ -1324,7 +1464,6 @@
     const bottleGroup = new THREE.Group();
     stageGroup.add(bottleGroup);
 
-    // Lathe profile with hollow neck & open mouth so capsules emerge cleanly
     const bottlePoints = [
       new THREE.Vector2(0.0, -1.40),
       new THREE.Vector2(0.84, -1.40),
@@ -1333,7 +1472,7 @@
       new THREE.Vector2(0.86, 1.06),
       new THREE.Vector2(0.72, 1.18),
       new THREE.Vector2(0.72, 1.44),
-      new THREE.Vector2(0.61, 1.44), // Hollow inner neck wall
+      new THREE.Vector2(0.61, 1.44),
       new THREE.Vector2(0.61, 0.95),
       new THREE.Vector2(0.0, 0.95)
     ];
@@ -1350,15 +1489,7 @@
     const bottleMesh = new THREE.Mesh(bottleGeo, bottleMat);
     bottleGroup.add(bottleMesh);
 
-    // Wrap-Around Label Cylinder
-    const labelGeo = new THREE.CylinderGeometry(
-      0.924,
-      0.924,
-      1.96,
-      72,
-      1,
-      true
-    );
+    const labelGeo = new THREE.CylinderGeometry(0.924, 0.924, 1.96, 72, 1, true);
     const labelMat = new THREE.MeshStandardMaterial({
       map: createLabelTexture(PRODUCTS.neem),
       roughness: 0.52,
@@ -1366,10 +1497,9 @@
     });
     const labelMesh = new THREE.Mesh(labelGeo, labelMat);
     labelMesh.position.y = -0.22;
-    labelMesh.rotation.y = -Math.PI / 2; // Align front u=0.5 directly toward camera +Z
+    labelMesh.rotation.y = -Math.PI / 2;
     bottleGroup.add(labelMesh);
 
-    // Ribbed Screw Cap
     const capGroup = new THREE.Group();
     capGroup.position.set(0, 1.44, 0);
     bottleGroup.add(capGroup);
@@ -1386,7 +1516,6 @@
     capCore.position.y = 0.22;
     capGroup.add(capCore);
 
-    // Fine vertical grip ribs around cap
     const ribGeo = new THREE.BoxGeometry(0.022, 0.36, 0.03);
     for (let r = 0; r < 48; r++) {
       const ang = (r / 48) * Math.PI * 2;
@@ -1397,7 +1526,7 @@
     }
 
     // ---------------------------------------------------------
-    // 5. INDIVIDUAL STAGGERED CAPSULES (No Beehive Clumping!)
+    // 5. INDIVIDUAL STAGGERED CAPSULES
     // ---------------------------------------------------------
     const CAPSULE_COUNT = 9;
     const capsules = [];
@@ -1421,7 +1550,6 @@
       const radius = 0.115;
       const halfLen = 0.14;
 
-      // Upper colored half-capsule
       const topCyl = new THREE.Mesh(
         new THREE.CylinderGeometry(radius, radius, halfLen, 24),
         capTopMat
@@ -1433,7 +1561,6 @@
       );
       topDome.position.y = halfLen;
 
-      // Lower off-white half-capsule
       const botCyl = new THREE.Mesh(
         new THREE.CylinderGeometry(radius * 0.97, radius * 0.97, halfLen, 24),
         capBotMat
@@ -1449,11 +1576,10 @@
       return g;
     }
 
-    const goldenAngle = 2.3999632; // ~137.5 deg ensures wide, even spatial dispersion
+    const goldenAngle = 2.3999632;
     for (let i = 0; i < CAPSULE_COUNT; i++) {
       const mesh = buildSingleCapsule();
       const angle = i * goldenAngle + 0.4;
-      // Wide radial spread (1.18 to 1.88 units from center) so capsules never touch
       const targetRadius = 1.18 + (i % 3) * 0.34;
       const targetY = 1.62 + i * 0.19;
 
@@ -1473,7 +1599,6 @@
       capsules.push(mesh);
     }
 
-    // Subtle floating botanical leaves around the scene
     const leaves = [];
     const leafShape = new THREE.Shape();
     leafShape.moveTo(0, 0);
@@ -1509,12 +1634,10 @@
       if (!prod) return;
       currentProductKey = key;
 
-      // Update active buttons in header & hero
       document.querySelectorAll('[data-product]').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.product === key);
       });
 
-      // Update 3D materials & label
       bottleMat.color.setHex(prod.bottleColor);
       capMat.color.setHex(prod.capColor);
       capTopMat.color.setHex(prod.capsuleTop);
@@ -1525,7 +1648,6 @@
       labelMat.needsUpdate = true;
       if (oldMap) oldMap.dispose();
 
-      // Update Hero Copy
       document.getElementById('hero-badge').textContent = prod.badge;
       document.getElementById('hero-title').textContent = prod.name;
       document.getElementById('hero-tagline').textContent = prod.tagline;
@@ -1534,7 +1656,6 @@
       document.getElementById('hero-price').textContent = `PKR ${prod.price.toLocaleString()}`;
       document.getElementById('add-bottom-btn').textContent = `Order ${prod.shortName} — PKR ${prod.price.toLocaleString()}`;
 
-      // Update Benefits Section
       document.getElementById('benefit-heading').textContent = prod.benefitHeading;
       document.getElementById('benefit-intro').textContent = prod.benefitIntro;
       const listEl = document.getElementById('benefit-list');
@@ -1548,7 +1669,6 @@
         )
         .join('');
 
-      // Update Supplement Facts Table
       document.getElementById('facts-tbody').innerHTML = `
         <tr>
           <td><strong>${prod.ingredient}</strong></td>
@@ -1568,26 +1688,38 @@
     });
 
     // ---------------------------------------------------------
-    // 7. INTERACTIVE DRAG ROTATION & SCROLL CHOREOGRAPHY
+    // 7. MOBILE TOUCH & MOUSE DRAG ROTATION + SCROLL CHOREOGRAPHY
     // ---------------------------------------------------------
     let isDragging = false;
     let prevPointerX = 0;
     let userYaw = 0;
     let targetUserYaw = 0;
+    const touchHint = document.getElementById('touch-hint');
 
     container.addEventListener('pointerdown', (e) => {
       isDragging = true;
       prevPointerX = e.clientX;
+      if (container.setPointerCapture) {
+        try { container.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (touchHint) touchHint.style.opacity = '0';
     });
 
     window.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       const deltaX = e.clientX - prevPointerX;
       prevPointerX = e.clientX;
-      targetUserYaw += deltaX * 0.008;
+      targetUserYaw += deltaX * 0.011;
     });
 
-    window.addEventListener('pointerup', () => {
+    window.addEventListener('pointerup', (e) => {
+      isDragging = false;
+      if (container.releasePointerCapture) {
+        try { container.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+    });
+
+    window.addEventListener('pointercancel', () => {
       isDragging = false;
     });
 
@@ -1597,19 +1729,27 @@
     }
 
     function updateResponsiveStagePosition() {
-      if (window.innerWidth > 960) {
-        stageGroup.position.x = 1.65;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (w > 960) {
+        camera.fov = 36;
+        camera.position.set(0, 0.45, 7.6);
+        stageGroup.position.set(1.65, 0, 0);
         stageGroup.scale.setScalar(1.0);
       } else {
-        stageGroup.position.x = 0;
-        stageGroup.scale.setScalar(0.76);
+        // Fit bottle cleanly in the upper 46% viewport window on phones
+        const aspect = w / Math.max(1, h);
+        camera.fov = aspect < 0.55 ? 44 : 40;
+        camera.position.set(0, 0.35, 8.2);
+        stageGroup.position.set(0, 1.32, 0);
+        stageGroup.scale.setScalar(0.66);
       }
+      camera.updateProjectionMatrix();
     }
     updateResponsiveStagePosition();
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       updateResponsiveStagePosition();
     });
@@ -1620,16 +1760,13 @@
       requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
 
-      // Normalized scroll progress (0 at top -> 1 at bottom)
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const scrollP = Math.max(0, Math.min(1, window.scrollY / maxScroll));
 
-      // Smooth drag yaw + gentle idle breathing
-      userYaw += (targetUserYaw - userYaw) * 0.08;
+      userYaw += (targetUserYaw - userYaw) * 0.1;
       bottleGroup.rotation.y = userYaw + Math.sin(elapsed * 0.55) * 0.14;
-      bottleGroup.position.y = Math.sin(elapsed * 1.1) * 0.045;
+      bottleGroup.position.y = Math.sin(elapsed * 1.1) * 0.04;
 
-      // Stage 1: Cap unscrews cleanly and lifts up-right out of the way
       const capLift = smoothstep(0.04, 0.34, scrollP);
       capGroup.position.y = 1.44 + capLift * 1.65;
       capGroup.position.x = capLift * 0.68;
@@ -1637,7 +1774,6 @@
       capGroup.rotation.y = capLift * Math.PI * 3.0;
       capGroup.rotation.z = -capLift * 0.26;
 
-      // Stage 2: Capsules emerge ONE BY ONE and spread out wide (never clumping!)
       capsules.forEach((cap) => {
         const d = cap.userData;
         const start = 0.14 + d.index * 0.045;
@@ -1649,12 +1785,10 @@
         }
         cap.visible = true;
 
-        // First 42% of localP: rise straight up inside open center neck until clear of lip
-        // Remaining 58%: glide outward in a wide golden-angle halo around upper bottle
         const riseP = smoothstep(0.0, 0.42, localP);
         const spreadP = smoothstep(0.38, 1.0, localP);
 
-        const yClearLip = 0.35 + riseP * 1.25; // reaches y = 1.60 (well above lip at 1.44)
+        const yClearLip = 0.35 + riseP * 1.25;
         const finalY = yClearLip + spreadP * (d.targetY - 1.60) + Math.sin(elapsed * 1.4 + d.phaseOffset) * 0.06 * spreadP;
 
         const currentRadius = spreadP * d.targetRadius;
@@ -1671,7 +1805,6 @@
         cap.rotation.y = elapsed * 0.4 + d.phaseOffset;
       });
 
-      // Gentle ambient leaf motion
       leaves.forEach((leaf) => {
         const ld = leaf.userData;
         leaf.position.y = ld.baseY + Math.sin(elapsed * ld.speed + ld.offset) * 0.14;
@@ -1769,7 +1902,6 @@
       alert(`Thank you for choosing GEL Organics (Green Eternal Life)!\n\nOrder Summary: ${summary}\nOur Islamabad wellness team will confirm your Cash on Delivery dispatch at 0333 1332278.`);
     });
 
-    // Initialize default selection & start loop
     selectProduct('neem');
     updateBagCount();
     animate();
